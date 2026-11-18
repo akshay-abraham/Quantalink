@@ -22,7 +22,7 @@
       "AI for learning"
     ],
     "careerStart": "2025-10",
-    "email": "akshaykroobenabraham@gmail.com",
+    "email": "akshay@lyraedu.app",
     "cv": "/Portfolio.pdf",
     "links": {
       "website": "https://akshayabraham.vercel.app",
@@ -42,6 +42,7 @@
         {
           "id": "lyra",
           "name": "Lyra",
+          "link": "https://lyraedu.app",
           "type": "AI & learning · Primary focus",
           "role": "Creator",
           "description": "An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.",
@@ -70,6 +71,7 @@
     {
       "id": "lyra",
       "name": "Lyra",
+      "link": "https://lyraedu.app",
       "company": "AI & learning · Primary focus",
       "description": "An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.",
       "tags": ["AI", "Learning", "TypeScript", "Next.js", "React"]
@@ -95,7 +97,7 @@
       "company": "Android · Digital wellbeing",
       "description": "A native Android app exploring focused digital habits through configurable AI-app redirection to Lyra, short-video controls, and on-device family browsing filters.",
       "tags": ["Android", "Kotlin", "Digital wellbeing"],
-      "github": "https://github.com/akshay-abraham/m57"
+      "github": "https://github.com/lyraedu/m57"
     },
     {
       "id": "mnemo",

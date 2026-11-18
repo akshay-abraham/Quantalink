@@ -47,9 +47,20 @@ export default function Projects({
                 </strong>
               </div>
             )}
-            {(project.githubUrl || project.license) && (
+            {(project.websiteUrl || project.githubUrl || project.license) && (
               <div className="project-card-footer">
                 {project.license && <span>{project.license}</span>}
+                {project.websiteUrl && (
+                  <a
+                    href={project.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title}`}
+                  >
+                    Visit {project.title}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}

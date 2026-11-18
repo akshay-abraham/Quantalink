@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   githubUrl?: string;
+  websiteUrl?: string;
   license?: string;
   collaborators?: string[];
   category?: string;
@@ -13,6 +14,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Lyra',
+    websiteUrl: 'https://lyraedu.app',
     category: 'AI & learning · Primary focus',
     description:
       'An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.',
@@ -38,7 +40,7 @@ export const projects: Project[] = [
     isFeatured: true,
     description:
       'A native Android app exploring focused digital habits through configurable AI-app redirection to Lyra, short-video controls, and on-device family browsing filters.',
-    githubUrl: 'https://github.com/akshay-abraham/m57',
+    githubUrl: 'https://github.com/lyraedu/m57',
     license: 'AGPL v3 / GPL v3',
   },
   {

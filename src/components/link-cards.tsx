@@ -37,12 +37,12 @@ export default function LinkCards() {
           For a project, a question, or a conversation.
         </p>
         <a
-          href="mailto:akshaykroobenabraham@gmail.com"
+          href="mailto:akshay@lyraedu.app"
           className="contact-email action-text"
         >
           Say hello by email <ArrowUpRight size={20} aria-hidden="true" />
         </a>
-        <p className="contact-address">akshaykroobenabraham@gmail.com</p>
+        <p className="contact-address">akshay@lyraedu.app</p>
       </div>
       <div className="contact-links">
         {links.map(({ href, title, Icon }) => (
