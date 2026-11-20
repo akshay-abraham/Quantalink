@@ -12,13 +12,22 @@ describe("Safari's classic site route", () => {
     );
   });
 
-  it("leaves other pages and external sites alone", () => {
+  it("maps other portfolio pages without changing the path", () => {
     expect(siteFrameUrl(`${local}/about`, owner, local)).toBe(`${local}/about`);
     expect(siteFrameUrl(`${owner}/projects`, owner, local)).toBe(
       `${local}/projects`
     );
-    expect(siteFrameUrl("https://example.com", owner, local)).toBe(
-      "https://example.com"
-    );
+  });
+
+  it("keeps external destinations and non-web URLs out of the frame", () => {
+    expect(siteFrameUrl("https://mail.google.com", owner, local)).toBeNull();
+    expect(siteFrameUrl("https://example.com", owner, local)).toBeNull();
+    expect(
+      siteFrameUrl(
+        "blob:https://akshayabraham.vercel.app/document",
+        owner,
+        local
+      )
+    ).toBeNull();
   });
 });

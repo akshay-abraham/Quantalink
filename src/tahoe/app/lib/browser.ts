@@ -1,21 +1,5 @@
 export const SEARCH_URL = "https://www.bing.com/search?q=";
 
-// These sites refuse to render inside frames (X-Frame-Options / frame-ancestors).
-const UNFRAMEABLE_HOSTS = [
-  "github.com",
-  "google.com",
-  "linkedin.com",
-  "x.com",
-  "twitter.com",
-  "facebook.com",
-  "instagram.com",
-  "youtube.com",
-  "reddit.com",
-  "duckduckgo.com",
-  "apps.apple.com",
-  "play.google.com",
-];
-
 const looksLikeUrl = (input: string) =>
   /^[a-z][a-z\d+.-]*:\/\//i.test(input) ||
   (!/\s/.test(input) && /^[^.]+\.[^.]{2,}/.test(input)) ||
@@ -49,9 +33,34 @@ export const getHost = (url: string) => {
 
 export const isSecure = (url: string) => url.startsWith("https://");
 
-export const canEmbed = (url: string) => {
-  const host = getHost(url);
-  return !UNFRAMEABLE_HOSTS.some(
-    (blocked) => host === blocked || host.endsWith(`.${blocked}`)
-  );
+/** Open a real browser tab, with a top-level fallback for blocked pop-ups. */
+export const openExternalUrl = (address: string, browser: Window = window) => {
+  let url: URL;
+  try {
+    url = new URL(address);
+  } catch {
+    return;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return;
+
+  // Opening with noopener would return null even when the tab opens. Detach
+  // the blank tab's opener before sending it to the external origin.
+  const tab = browser.open("about:blank", "_blank");
+  if (tab) {
+    try {
+      tab.opener = null;
+      tab.location.replace(url.href);
+      return;
+    } catch {
+      tab.close();
+    }
+  }
+
+  const top = browser.top ?? browser;
+  try {
+    top.location.assign(url.href);
+  } catch {
+    // An unrelated site can embed the portfolio and block top-level navigation.
+    if (top !== browser) browser.location.assign(url.href);
+  }
 };

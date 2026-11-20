@@ -1,10 +1,13 @@
 import { useCallback } from "react";
+import { useContent } from "../context/content-context";
 import { useWindows } from "../context/window-context";
 import { Location, OpenTarget } from "../lib/file-system";
-import { canEmbed } from "../lib/browser";
+import { openExternalUrl } from "../lib/browser";
+import { siteFrameUrl } from "../lib/site-frame";
 
 export function useOpenTarget(onOpenFolder?: (location: Location) => void) {
   const { openApp } = useWindows();
+  const ownerWebsite = useContent().profile.links.website;
 
   return useCallback(
     (target: OpenTarget) => {
@@ -12,15 +15,15 @@ export function useOpenTarget(onOpenFolder?: (location: Location) => void) {
         case "app":
           return openApp(target.app, target.payload);
         case "url":
-          return canEmbed(target.url)
+          return siteFrameUrl(target.url, ownerWebsite, window.location.origin)
             ? openApp("safari", target.url)
-            : window.open(target.url, "_blank", "noopener,noreferrer");
+            : openExternalUrl(target.url);
         case "folder":
           return onOpenFolder
             ? onOpenFolder(target.location)
             : openApp("finder", target.location);
       }
     },
-    [openApp, onOpenFolder]
+    [openApp, onOpenFolder, ownerWebsite]
   );
 }

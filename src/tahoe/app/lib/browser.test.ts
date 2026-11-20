@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { SEARCH_URL, canEmbed, getHost, toUrl } from "./browser";
+import { describe, expect, it, vi } from "vitest";
+import { SEARCH_URL, getHost, openExternalUrl, toUrl } from "./browser";
 
 describe("toUrl", () => {
   it("adds https to bare domains", () => {
@@ -28,15 +28,42 @@ describe("toUrl", () => {
   });
 });
 
-describe("hosts", () => {
-  it("shows the host without www", () => {
-    expect(getHost("https://www.example.com/about")).toBe("example.com");
+it("shows the host without www", () => {
+  expect(getHost("https://www.example.com/about")).toBe("example.com");
+});
+
+describe("opening external pages", () => {
+  const gmail = "https://mail.google.com/mail/?view=cm#draft";
+
+  it("opens Gmail in a separate tab and detaches the opener before navigation", () => {
+    const tab = {
+      opener: {},
+      location: { replace: vi.fn(() => expect(tab.opener).toBeNull()) },
+    };
+    const browser = { open: vi.fn(() => tab) };
+
+    openExternalUrl(gmail, browser as unknown as Window);
+
+    expect(browser.open).toHaveBeenCalledWith("about:blank", "_blank");
+    expect(tab.location.replace).toHaveBeenCalledWith(gmail);
   });
 
-  it("knows which sites refuse to be embedded", () => {
-    expect(canEmbed("https://github.com/octocat")).toBe(false);
-    expect(canEmbed("https://gist.github.com/x")).toBe(false);
-    expect(canEmbed("https://en.wikipedia.org")).toBe(true);
-    expect(canEmbed("https://notgithub.com")).toBe(true);
+  it("leaves the desktop in the current browser tab when the pop-up is blocked", () => {
+    const browser = {
+      open: vi.fn(() => null),
+      location: { assign: vi.fn() },
+      top: { location: { assign: vi.fn() } },
+    };
+
+    openExternalUrl(gmail, browser as unknown as Window);
+
+    expect(browser.top.location.assign).toHaveBeenCalledWith(gmail);
+    expect(browser.location.assign).not.toHaveBeenCalled();
+  });
+
+  it("does not open non-web schemes", () => {
+    const browser = { open: vi.fn() };
+    openExternalUrl("javascript:alert(1)", browser as unknown as Window);
+    expect(browser.open).not.toHaveBeenCalled();
   });
 });

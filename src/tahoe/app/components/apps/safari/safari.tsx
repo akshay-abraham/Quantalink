@@ -6,7 +6,7 @@ import { AppProps } from "../../../lib/apps";
 import { useContent } from "../../../context/content-context";
 import { useNotifications } from "../../../context/notification-context";
 import { canGoBack, canGoForward } from "../../../lib/history";
-import { canEmbed, getHost, toUrl } from "../../../lib/browser";
+import { getHost, openExternalUrl, toUrl } from "../../../lib/browser";
 import { siteFrameUrl } from "../../../lib/site-frame";
 import { PortfolioContent } from "../../../lib/content/schema";
 import { useWindowFocus } from "../../window/window-focus";
@@ -16,7 +16,6 @@ import TabBar from "./tab-bar";
 import TabOverview from "./tab-overview";
 import BookmarksSidebar from "./bookmarks-sidebar";
 import StartPage, { START_PAGE } from "./start-page";
-import BlockedPage from "./blocked-page";
 import { getFavorites } from "./favorites";
 import {
   BrowserTab,
@@ -31,9 +30,6 @@ const FALLBACK_HOMEPAGE = "https://en.wikipedia.org";
 const getHomepage = ({ system, profile }: PortfolioContent) =>
   system.browser.homepage ?? profile.links.website ?? FALLBACK_HOMEPAGE;
 
-const openInNewTab = (url: string) =>
-  window.open(url, "_blank", "noopener,noreferrer");
-
 const frameKey = (tab: BrowserTab) =>
   `${tab.id}-${tabUrl(tab)}-${tab.reloadKey}`;
 
@@ -43,37 +39,50 @@ const Safari: React.FC<AppProps> = ({ payload, openedAt }) => {
   const { notify } = useNotifications();
   const isFocused = useWindowFocus();
   const homepage = getHomepage(content);
+  const ownerWebsite = content.profile.links.website;
+  const origin = window.location.origin;
+  const frameSource = (address: string) =>
+    siteFrameUrl(address, ownerWebsite, origin);
+  const initialAddress = payload ? toUrl(payload) : "";
+  const initialPage = initialAddress && frameSource(initialAddress);
   const favorites = useMemo(
     () => getFavorites(content, homepage),
     [content, homepage]
   );
 
   const [state, dispatch] = useReducer(tabsReducer, null, () =>
-    createTabs(payload ? toUrl(payload) : homepage)
+    createTabs(
+      initialPage
+        ? initialAddress
+        : frameSource(homepage)
+          ? homepage
+          : START_PAGE
+    )
   );
   const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isShowingTabs, setIsShowingTabs] = useState(false);
   const addressRef = useRef<HTMLInputElement>(null);
-  const hasMounted = useRef(false);
+  const handledOpen = useRef({
+    payload: initialPage ? payload : undefined,
+    openedAt,
+  });
 
   const activeTab = selectActiveTab(state);
   const url = tabUrl(activeTab);
   const isStartPage = url === START_PAGE;
-  const isLoading =
-    !isStartPage && canEmbed(url) && !loaded.has(frameKey(activeTab));
+  const isLoading = !!frameSource(url) && !loaded.has(frameKey(activeTab));
 
   const navigate = (input: string) => {
     const next = input === START_PAGE ? START_PAGE : toUrl(input);
-    if (next) dispatch({ type: "navigate", url: next });
+    if (next === START_PAGE || frameSource(next))
+      dispatch({ type: "navigate", url: next });
+    else if (next) openExternalUrl(next);
     if (isMobile) setIsSidebarOpen(false);
   };
 
-  const openTab = (input = START_PAGE) => {
-    dispatch({
-      type: "open",
-      url: input === START_PAGE ? START_PAGE : toUrl(input),
-    });
+  const openTab = () => {
+    dispatch({ type: "open", url: START_PAGE });
     setIsShowingTabs(false);
   };
 
@@ -97,12 +106,22 @@ const Safari: React.FC<AppProps> = ({ payload, openedAt }) => {
   };
 
   useEffect(() => {
-    if (!hasMounted.current) {
-      hasMounted.current = true;
+    if (
+      handledOpen.current.payload === payload &&
+      handledOpen.current.openedAt === openedAt
+    )
       return;
+    handledOpen.current = { payload, openedAt };
+    if (!payload) return;
+    const address = toUrl(payload);
+    if (!address) return;
+    if (siteFrameUrl(address, ownerWebsite, origin)) {
+      dispatch({ type: "open", url: address });
+      setIsShowingTabs(false);
+    } else {
+      openExternalUrl(address);
     }
-    if (payload) openTab(payload);
-  }, [payload, openedAt]);
+  }, [payload, openedAt, ownerWebsite, origin]);
 
   useEffect(() => {
     if (!isFocused) return;
@@ -176,6 +195,7 @@ const Safari: React.FC<AppProps> = ({ payload, openedAt }) => {
 
           {state.tabs.map((tab) => {
             const tabAddress = tabUrl(tab);
+            const source = frameSource(tabAddress);
             const isActive = tab.id === state.activeId;
             return (
               <div
@@ -184,26 +204,17 @@ const Safari: React.FC<AppProps> = ({ payload, openedAt }) => {
               >
                 {tabAddress === START_PAGE ? (
                   <StartPage favorites={favorites} onOpen={navigate} />
-                ) : canEmbed(tabAddress) ? (
+                ) : source ? (
                   <iframe
                     key={frameKey(tab)}
-                    src={siteFrameUrl(
-                      tabAddress,
-                      content.profile.links.website,
-                      window.location.origin
-                    )}
+                    src={source}
                     title={getHost(tabAddress)}
                     onLoad={() => markLoaded(frameKey(tab))}
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation"
                     referrerPolicy="strict-origin-when-cross-origin"
                     className="w-full h-full bg-white"
                   />
-                ) : (
-                  <BlockedPage
-                    host={getHost(tabAddress)}
-                    onOpen={() => openInNewTab(tabAddress)}
-                  />
-                )}
+                ) : null}
               </div>
             );
           })}

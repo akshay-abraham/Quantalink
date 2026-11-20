@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { openExternalUrl } from '@/tahoe/app/lib/browser';
 
 /** Keep links to the canonical home inside the Safari site view. */
 export default function EmbeddedHomeNavigation() {
@@ -9,6 +10,11 @@ export default function EmbeddedHomeNavigation() {
 
   useEffect(() => {
     if (window.self === window.top) return;
+    try {
+      if (window.top?.location.origin !== window.location.origin) return;
+    } catch {
+      return;
+    }
 
     const onClick = (event: MouseEvent) => {
       if (
@@ -25,15 +31,22 @@ export default function EmbeddedHomeNavigation() {
       const anchor = target.closest('a[href]');
       if (
         !(anchor instanceof HTMLAnchorElement) ||
-        (anchor.target && anchor.target !== '_self')
+        (anchor.target && anchor.target !== '_self') ||
+        anchor.hasAttribute('download')
       )
         return;
       const destination = new URL(anchor.href);
-      if (
-        destination.origin !== window.location.origin ||
-        destination.pathname !== '/'
-      )
+      if (destination.origin !== window.location.origin) {
+        if (
+          destination.protocol === 'http:' ||
+          destination.protocol === 'https:'
+        ) {
+          event.preventDefault();
+          openExternalUrl(destination.href);
+        }
         return;
+      }
+      if (destination.pathname !== '/') return;
       event.preventDefault();
       router.push(`/site${destination.search}${destination.hash}`);
     };

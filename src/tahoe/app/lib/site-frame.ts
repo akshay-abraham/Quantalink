@@ -1,4 +1,4 @@
-/** Route the owner's homepage to its classic view inside Tahoe Safari. */
+/** Only portfolio pages are embedded. Cross-origin iframe failures are opaque. */
 export const siteFrameUrl = (
   address: string,
   ownerWebsite: string | undefined,
@@ -9,12 +9,15 @@ export const siteFrameUrl = (
     const ownerOrigin = ownerWebsite
       ? new URL(ownerWebsite).origin
       : currentOrigin;
-    if (parsed.origin === currentOrigin || parsed.origin === ownerOrigin) {
+    if (
+      (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+      (parsed.origin === currentOrigin || parsed.origin === ownerOrigin)
+    ) {
       const path = parsed.pathname === "/" ? "/site" : parsed.pathname;
       return `${currentOrigin}${path}${parsed.search}${parsed.hash}`;
     }
   } catch {
     // Safari handles search and non-URL views elsewhere.
   }
-  return address;
+  return null;
 };
