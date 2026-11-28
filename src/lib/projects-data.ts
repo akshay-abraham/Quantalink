@@ -9,6 +9,7 @@ export interface Project {
   category?: string;
   /** Show this project in the homepage spotlight. */
   isFeatured?: boolean;
+  isNew?: boolean;
 }
 
 export const projects: Project[] = [
@@ -19,6 +20,17 @@ export const projects: Project[] = [
     description:
       'An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.',
     isFeatured: true,
+  },
+  {
+    title: 'Blab',
+    category: 'Linux dictation · Rust',
+    description:
+      'Your mouth just got a keybinding. Hold, speak, release. A small, performance-first Linux dictation tool built in Rust with Groq Whisper. No floating overlay, just your words on the clipboard.',
+    githubUrl: 'https://github.com/akshay-abraham/blab',
+    websiteUrl: 'https://crates.io/crates/blab',
+    license: 'GPL v3',
+    isFeatured: true,
+    isNew: true,
   },
   {
     title: 'Mitra',

@@ -6,11 +6,11 @@ import { pageSocialMetadata } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Projects by Akshay Abraham',
   description:
-    'Explore projects by Akshay Abraham (Akshay K Rooben Abraham), including Lyra, Mitra, MNEMO, Driver Guard, M57, and NEPHRA.',
+    'Explore projects by Akshay Abraham (Akshay K Rooben Abraham), including Blab, Lyra, Mitra, MNEMO, Driver Guard, M57, and NEPHRA.',
   alternates: { canonical: '/projects' },
   ...pageSocialMetadata(
     'Projects by Akshay Abraham',
-    'Explore Lyra, Mitra, MNEMO, and other projects built by Akshay Abraham.',
+    'Explore Blab, Lyra, Mitra, MNEMO, and other projects built by Akshay Abraham.',
     '/projects'
   ),
 };

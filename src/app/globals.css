@@ -2566,3 +2566,45 @@ body {
     transition: none;
   }
 }
+
+/* A short launch glint; a static badge when reduced motion is requested. */
+.project-new-badge {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #e07a3f66;
+  border-radius: 999px;
+  background: #e07a3f18;
+  color: #b04c18;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-new-badge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      #ffffffa0 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%);
+    animation: blab-launch-glint 2.8s ease-in-out 3;
+  }
+  @keyframes blab-launch-glint {
+    0%,
+    35% {
+      transform: translateX(-120%);
+    }
+    70%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+}

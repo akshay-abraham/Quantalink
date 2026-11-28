@@ -63,6 +63,16 @@
           "role": "Collaborator",
           "description": "A voice-first knowledge companion for Obsidian. Turns recordings into organised, linked notes, with multilingual transcription, spoken recall, guided practice, and an offline recording queue.",
           "tags": ["Voice", "Obsidian", "TypeScript", "SQLite"]
+        },
+        {
+          "id": "blab",
+          "name": "Blab",
+          "link": "https://crates.io/crates/blab",
+          "github": "https://github.com/akshay-abraham/blab",
+          "description": "Your mouth just got a keybinding. Hold, speak, release. A small Rust dictation tool with Groq Whisper, pause-aware transcription, and clipboard delivery. Built for Fedora KDE Wayland with a performance-first design.",
+          "tags": ["New", "Rust", "Linux", "Wayland", "Groq Whisper", "GPL v3"],
+          "type": "New · Linux dictation · GPL v3",
+          "role": "Creator"
         }
       ]
     }
@@ -75,6 +85,15 @@
       "company": "AI & learning · Primary focus",
       "description": "An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.",
       "tags": ["AI", "Learning", "TypeScript", "Next.js", "React"]
+    },
+    {
+      "id": "blab",
+      "name": "Blab",
+      "link": "https://crates.io/crates/blab",
+      "github": "https://github.com/akshay-abraham/blab",
+      "company": "New · Linux dictation · GPL v3",
+      "description": "Your mouth just got a keybinding. Hold, speak, release. A small Rust dictation tool with Groq Whisper, pause-aware transcription, and clipboard delivery. Built for Fedora KDE Wayland with a performance-first design.",
+      "tags": ["New", "Rust", "Linux", "Wayland", "Groq Whisper", "GPL v3"]
     },
     {
       "id": "mitra",

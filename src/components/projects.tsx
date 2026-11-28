@@ -19,7 +19,7 @@ export default function Projects({
           </div>
           <p>
             Lyra leads the work. The other projects explore memory care and
-            focused digital habits.
+            focused digital habits, and fast Linux tools.
           </p>
         </div>
       )}
@@ -37,7 +37,10 @@ export default function Projects({
                 {project.category || 'Independent project'}
               </span>
             </div>
-            <h3>{project.title}</h3>
+            <h3 className="flex items-center gap-3">
+              {project.title}
+              {project.isNew && <span className="project-new-badge">New</span>}
+            </h3>
             <p className="project-description">{project.description}</p>
             {project.collaborators && (
               <div className="project-credit">
