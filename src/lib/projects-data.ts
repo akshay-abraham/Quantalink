@@ -10,6 +10,12 @@ export interface Project {
   /** Show this project in the homepage spotlight. */
   isFeatured?: boolean;
   isNew?: boolean;
+  performance?: {
+    idle: string;
+    active: string;
+    detail: string;
+    href: string;
+  };
 }
 
 export const projects: Project[] = [
@@ -25,7 +31,13 @@ export const projects: Project[] = [
     title: 'Blab',
     category: 'Linux dictation · Rust',
     description:
-      'Your mouth just got a keybinding. Hold, speak, release. A small, performance-first Linux dictation tool built in Rust with Groq Whisper. No floating overlay, just your words on the clipboard.',
+      'Your mouth just got a keybinding. Hold, speak, release. 100% Rust, performance-first Linux dictation. Groq by default, pause-aware chunks while you talk, and no floating overlay. Copy your words or opt into automatic paste.',
+    performance: {
+      idle: '5.9 MiB',
+      active: '24.4 MiB',
+      detail: 'Experimental 0.3 · RSS · 33s Groq takes',
+      href: 'https://github.com/akshay-abraham/blab/blob/cac7902/docs/PERFORMANCE.md',
+    },
     githubUrl: 'https://github.com/akshay-abraham/blab',
     websiteUrl: 'https://crates.io/crates/blab',
     license: 'GPL v3',

@@ -42,6 +42,32 @@ export default function Projects({
               {project.isNew && <span className="project-new-badge">New</span>}
             </h3>
             <p className="project-description">{project.description}</p>
+            {project.performance && (
+              <div className="mt-4 rounded-xl border border-current/10 px-4 py-3 text-sm">
+                <dl className="grid grid-cols-2 gap-4">
+                  <div>
+                    <dt className="text-xs opacity-60">Idle RAM</dt>
+                    <dd className="mt-1 font-semibold tabular-nums">
+                      {project.performance.idle}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs opacity-60">Active RAM peak</dt>
+                    <dd className="mt-1 font-semibold tabular-nums">
+                      {project.performance.active}
+                    </dd>
+                  </div>
+                </dl>
+                <a
+                  className="mt-2 inline-block text-xs opacity-60 hover:opacity-100"
+                  href={project.performance.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.performance.detail} · Measurement notes ↗
+                </a>
+              </div>
+            )}
             {project.collaborators && (
               <div className="project-credit">
                 <span>Built together with</span>
