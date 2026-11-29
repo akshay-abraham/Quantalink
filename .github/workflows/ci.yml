@@ -21,5 +21,6 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: npx next typegen
       - run: npm run check
       - run: npm run build
