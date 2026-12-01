@@ -3,6 +3,10 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['192.168.220.35'],
 
+  async rewrites() {
+    return [{ source: '/lilies', destination: '/lilies/index.html' }];
+  },
+
   async redirects() {
     return [
       {
