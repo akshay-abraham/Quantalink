@@ -7,272 +7,94 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#20171f" />
-    <meta
-      name="description"
-      content="A little garden of lilies, and a few words from the heart."
-    />
-    <title>A little softer · Lilies for you</title>
+    <title>sorrieeeeeeeee</title>
     <style>
       :root {
         color-scheme: dark;
-        --ink: #f5e8df;
-        --muted: #c2aab6;
-        --line: #f5d7e11f;
-        --rose: #edb8c9;
+        background: #20171f;
+        color: #edc6d0;
       }
       * {
         box-sizing: border-box;
       }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 24px;
-      }
       body {
-        isolation: isolate;
         margin: 0;
-        background: #20171f;
-        color: var(--ink);
-        font-family: Arial, Helvetica, sans-serif;
-        -webkit-tap-highlight-color: transparent;
-      }
-      body:before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: -1;
+        min-width: 280px;
         background:
-          radial-gradient(ellipse at 76% 20%, #69404b50, transparent 52%),
-          radial-gradient(ellipse at 5% 65%, #50404f30, transparent 55%),
-          linear-gradient(145deg, #251b25, #19171e);
+          radial-gradient(ellipse at 50% 40%, #56334055, transparent 65%),
+          #20171f;
       }
-      button,
-      a {
-        touch-action: manipulation;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-      }
-      a {
-        color: inherit;
-      }
-      button:focus-visible,
-      a:focus-visible,
-      canvas:focus-visible,
-      summary:focus-visible {
-        outline: 2px solid var(--rose);
-        outline-offset: 6px;
-      }
-      button:active {
-        transform: scale(0.96);
-      }
-      .wrap {
-        width: min(1180px, calc(100% - 96px));
+      main {
+        width: min(100%, 1100px);
+        min-height: 100svh;
         margin: auto;
-      }
-      .topbar {
-        height: 106px;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        text-decoration: none;
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        font-family: Georgia, serif;
-        font-size: 20px;
-      }
-      .brand svg {
-        width: 29px;
-        height: 34px;
-        stroke: var(--rose);
-        fill: none;
-        stroke-width: 1.2;
-      }
-      .small {
-        font-size: 10px;
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-      }
-      .top-note {
-        color: var(--muted);
-      }
-      .hero {
-        position: relative;
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        align-items: center;
-        min-height: 690px;
-        padding: 25px 0 38px;
-      }
-      .intro {
-        position: relative;
-        z-index: 1;
-        padding-bottom: 15px;
-      }
-      .eyebrow {
-        color: var(--rose);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .eyebrow:before {
-        content: '';
-        height: 1px;
-        width: 28px;
-        background: var(--rose);
-      }
-      h1 {
-        font:
-          normal clamp(64px, 6.7vw, 94px)/1.04 Georgia,
-          'Times New Roman',
-          serif;
-        letter-spacing: -4px;
-        margin: 27px 0;
-      }
-      h1 em {
-        font-weight: normal;
-        color: var(--rose);
-      }
-      .intro p {
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.9;
-        max-width: 300px;
-        margin: 0 0 30px;
-      }
-      .letter-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 24px;
-        text-decoration: none;
-        font-size: 12px;
-        border-bottom: 1px solid #d1a2b45c;
-        padding: 12px 0;
-      }
-      .letter-link span {
-        color: var(--rose);
-        font-size: 19px;
+        padding: 0 0 max(26px, env(safe-area-inset-bottom));
       }
       .garden {
         position: relative;
-        min-width: 0;
-        align-self: stretch;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .garden:before {
-        content: '';
-        position: absolute;
-        width: 95%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        left: 2.5%;
-        top: 8%;
-        background: radial-gradient(ellipse, #b8798730, transparent 67%);
-        pointer-events: none;
-      }
-      .orbit {
-        position: absolute;
-        width: 88%;
-        aspect-ratio: 1;
-        left: 6%;
-        top: 11%;
-        border: 1px solid #e9c1cb0d;
-        border-radius: 50%;
-        pointer-events: none;
-      }
-      .orbit:before,
-      .orbit:after {
-        content: '✦';
-        position: absolute;
-        color: #dcb7c475;
-        font-size: 19px;
-        left: 12%;
-        top: 13%;
-      }
-      .orbit:after {
-        left: auto;
-        top: 74%;
-        right: 3%;
-        font-size: 12px;
+        width: 100%;
+        flex: 1;
+        min-height: 300px;
       }
       canvas {
-        position: relative;
         display: block;
         width: 100%;
-        height: 570px;
+        height: calc(100svh - 165px);
+        min-height: 300px;
         touch-action: pan-y pinch-zoom;
         cursor: grab;
-        z-index: 1;
       }
       canvas.dragging {
         cursor: grabbing;
       }
-      .garden-caption {
-        position: relative;
-        text-align: center;
-        z-index: 2;
-        margin-top: -14px;
+      canvas:focus-visible {
+        outline: 1px solid #edc6d080;
+        outline-offset: -8px;
       }
       .hint {
-        color: var(--muted);
-        font-size: 11px;
+        font:
+          11px/1.4 Arial,
+          Helvetica,
+          sans-serif;
+        color: #bda4b0;
+        margin: 0 0 19px;
         letter-spacing: 0.5px;
-        margin: 0 0 18px;
-        min-height: 14px;
       }
-      .hint span {
-        display: inline-block;
-        margin-right: 7px;
-        color: var(--rose);
+      h1 {
+        font:
+          italic 35px/1.2 Georgia,
+          'Times New Roman',
+          serif;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+        margin: 0;
       }
-      .controls {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
+      .compass {
+        display: block;
+        width: 31px;
+        height: 31px;
+        margin-top: 14px;
+        color: #d1a4b2;
       }
-      .control {
-        border: 1px solid #eac2d12b;
-        background: #ffffff04;
-        border-radius: 30px;
-        min-height: 44px;
-        padding: 0 17px;
-        font-size: 11px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-      }
-      .control.primary {
-        background: #edb8c9;
-        color: #34212c;
-        border-color: #edb8c9;
-      }
-      .control svg {
-        width: 14px;
-        height: 14px;
-        stroke: currentColor;
-        stroke-width: 1.5;
-        fill: none;
+      .compass svg {
+        display: block;
+        width: 100%;
+        height: 100%;
       }
       .fallback {
         display: none;
         position: absolute;
-        inset: 60px 0 100px;
+        inset: 0;
         align-items: center;
         justify-content: center;
+        pointer-events: none;
       }
       .fallback svg {
-        width: 75%;
         height: 90%;
-        filter: drop-shadow(0 0 40px #d78ba622);
+        width: 90%;
       }
       .unavailable .fallback {
         display: flex;
@@ -280,433 +102,87 @@
       .unavailable canvas {
         visibility: hidden;
       }
-      .divider {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        color: #b79ca9;
-        font-size: 9px;
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-      }
-      .divider:before,
-      .divider:after {
-        content: '';
-        height: 1px;
-        background: var(--line);
-        flex: 1;
-      }
-      .letter-section {
-        padding: 70px 0 38px;
-        text-align: center;
-      }
-      .letter-kicker {
-        color: var(--muted);
-        margin: 0 0 28px;
-      }
-      .letter {
-        position: relative;
-        margin: auto;
-        max-width: 680px;
-        text-align: left;
-        background: #eee4d8;
-        color: #493d3f;
-        padding: 56px 64px 44px;
-        box-shadow: 0 22px 75px #00000026;
-        transform: rotate(-0.7deg);
-        border-radius: 3px;
-      }
-      .letter:before {
-        content: '';
-        position: absolute;
-        inset: 9px;
-        border: 1px solid #89756925;
-        pointer-events: none;
-      }
-      .letter-mark {
-        color: #ab7683;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 10px;
-        letter-spacing: 1.6px;
-        text-transform: uppercase;
-      }
-      .letter-mark svg {
-        width: 26px;
-        height: 26px;
-        stroke: #ab7683;
-        stroke-width: 1.2;
-        fill: none;
-      }
-      .letter h2 {
-        font:
-          normal clamp(42px, 5vw, 58px)/1.1 Georgia,
-          serif;
-        letter-spacing: -2px;
-        margin: 36px 0 24px;
-      }
-      .letter p {
-        font:
-          16px/1.9 Georgia,
-          serif;
-        color: #6b585b;
-        margin: 0 0 20px;
-      }
-      .letter .signature {
-        font-style: italic;
-        color: #976571;
-        margin: 28px 0 2px;
-      }
-      .postscript {
-        max-width: 640px;
-        margin: 28px auto 0;
-        color: var(--muted);
-        font:
-          italic 13px/1.7 Georgia,
-          serif;
-      }
-      details {
-        margin-top: 26px;
-        border-top: 1px solid #89756933;
-        padding-top: 18px;
-      }
-      summary {
-        cursor: pointer;
-        font-size: 12px;
-        color: #8a5b69;
-        min-height: 30px;
-        padding-top: 6px;
-        list-style: none;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary:after {
-        content: ' +';
-        float: right;
-      }
-      details[open] summary:after {
-        content: ' −';
-      }
-      details p {
-        padding-top: 14px;
-        margin: 0 !important;
-      }
-      .footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 48px;
-        padding: 25px 0 30px;
-        border-top: 1px solid var(--line);
-        color: #b79ca9;
-        font-size: 10px;
-      }
-      .footer a {
-        text-decoration: none;
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      @media (min-width: 1500px) {
-        .hero {
-          min-height: 740px;
-        }
+      @media (max-width: 600px) {
         canvas {
-          height: 620px;
-        }
-      }
-      @media (max-width: 760px) {
-        .wrap {
-          width: calc(100% - 40px);
-        }
-        .topbar {
-          height: 80px;
-        }
-        .brand {
-          font-size: 18px;
-        }
-        .small {
-          font-size: 9px;
-          letter-spacing: 1.8px;
-        }
-        .top-note {
-          font-size: 8px;
-          letter-spacing: 1px;
-        }
-        .hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-          padding-top: 42px;
-          padding-bottom: 38px;
-        }
-        .intro {
-          text-align: center;
-          padding: 0;
-        }
-        .eyebrow {
-          justify-content: center;
+          height: calc(100svh - 155px);
         }
         h1 {
-          font-size: clamp(57px, 12vw, 80px);
-          letter-spacing: -2.8px;
-          margin: 22px 0 18px;
+          font-size: 30px;
         }
-        h1 br {
-          display: none;
+        .hint {
+          margin-bottom: 16px;
         }
-        .intro p {
-          font-size: 13px;
-          line-height: 1.8;
-          max-width: 290px;
-          margin: 0 auto 12px;
+        .compass {
+          width: 28px;
+          height: 28px;
+          margin-top: 12px;
         }
-        .letter-link {
-          padding: 9px 0;
-          font-size: 11px;
-        }
-        .garden {
-          margin: 0 -12px;
-        }
-        .garden:before {
-          top: 0;
-        }
-        .orbit {
-          width: 84%;
-          left: 8%;
-          top: 8%;
-        }
-        canvas {
-          height: 460px;
-        }
-        .garden-caption {
-          margin-top: -14px;
-        }
-        .control {
-          font-size: 11px;
-          padding: 0 15px;
-        }
-        .letter-section {
-          padding-top: 45px;
-        }
-        .letter {
-          padding: 35px 30px 30px;
-          transform: rotate(-0.5deg);
-        }
-        .letter h2 {
-          margin-top: 28px;
-        }
-        .letter p {
-          font-size: 15px;
-          line-height: 1.85;
-        }
-        .postscript {
-          padding: 0 10px;
-          font-size: 12px;
-        }
-        .footer {
-          margin-top: 34px;
-          font-size: 9px;
-        }
-        .divider {
-          font-size: 8px;
-          letter-spacing: 1.7px;
-          gap: 12px;
-        }
-      }
-      @media (max-width: 360px) {
-        .wrap {
-          width: calc(100% - 32px);
-        }
-        .top-note {
-          display: none;
-        }
-        canvas {
-          height: 400px;
-        }
-        .control {
-          padding: 0 12px;
-        }
-        .letter {
-          padding: 32px 25px;
-        }
-        h1 {
-          font-size: 55px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        button:active {
-          transform: none;
-        }
-      }
-      .control[hidden] {
-        display: none;
       }
     </style>
   </head>
-  <body id="top">
-    <header class="topbar wrap">
-      <a class="brand" href="#top" aria-label="A little softer, back to top"
-        ><svg viewBox="0 0 30 36" aria-hidden="true">
-          <path
-            d="M15 34V17M15 27Q5 28 5 21Q12 20 15 27M15 23Q24 24 26 17Q18 17 15 23M15 18Q1 14 3 4Q12 5 15 13Q18 5 27 4Q29 14 15 18ZM15 14Q8 4 15 1Q22 4 15 14Z"
-          /></svg
-        >A little softer</a
-      ><span class="small top-note">A small gesture. From the heart.</span>
-    </header>
-    <main class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="intro">
-          <div class="eyebrow small">These are for you</div>
-          <h1 id="hero-title">
-            Some things<br />
-            bloom <em>slowly.</em>
-          </h1>
-          <p>A few lilies, a quiet moment, and the words I should have said.</p>
-          <a class="letter-link" href="#letter"
-            >A little note for you <span aria-hidden="true">↘</span></a
-          >
-        </div>
-        <div class="garden">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="fallback" aria-hidden="true">
-            <svg viewBox="0 0 300 400">
-              <g fill="none" stroke="#759367" stroke-width="3">
-                <path
-                  d="M149 380Q130 220 105 110M149 380Q190 220 208 170M149 380Q100 250 60 230"
-                />
-                <path
-                  d="M143 320Q55 330 70 275Q123 276 143 320M149 285Q217 286 230 238Q179 241 149 285"
-                  fill="#4e704c"
-                />
-              </g>
-              <g fill="#d395ac" stroke="#eac0cb">
-                <g id="flower">
-                  <path
-                    d="M105 110Q30 130 37 76Q63 48 105 110M105 110Q52 45 83 25Q122 24 105 110M105 110Q113 20 142 40Q170 72 105 110M105 110Q187 57 177 105Q163 146 105 110M105 110Q153 167 119 174Q82 177 105 110M105 110Q49 183 37 143Q27 112 105 110"
-                  />
-                </g>
-                <use href="#flower" transform="translate(125 65) scale(.8)" />
-                <use href="#flower" transform="translate(-16 149) scale(.72)" />
-              </g>
-            </svg>
-          </div>
-          <canvas
-            id="gl"
-            tabindex="0"
-            role="img"
-            aria-label="An interactive bouquet of pink lilies. Drag left or right, or use the arrow keys, to turn it."
-            aria-describedby="garden-hint"
-          ></canvas>
-          <div class="garden-caption">
-            <p class="hint" id="garden-hint">
-              <span aria-hidden="true">↔</span> Drag to turn · take your time
-            </p>
-            <div class="controls" role="group" aria-label="Garden controls">
-              <button class="control primary" id="bloom">
-                <svg viewBox="0 0 18 18" aria-hidden="true">
-                  <path
-                    d="M9 16V9M9 10Q0 8 3 3Q8 3 9 8Q10 3 15 3Q18 8 9 10ZM9 8Q5 1 9 1Q13 1 9 8Z"
-                  /></svg
-                >Let it bloom</button
-              ><button class="control" id="motion" aria-pressed="false">
-                Pause motion</button
-              ><button
-                class="control"
-                id="reset"
-                aria-label="Reset bouquet rotation"
-              >
-                <svg viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M3 8a6 6 0 1 1 1 5M3 3v5h5" /></svg
-                >Reset
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="divider" aria-hidden="true">A few words, honestly</div>
-      <section
-        class="letter-section"
-        id="letter"
-        aria-labelledby="letter-title"
-      >
-        <p class="letter-kicker small">If flowers could speak</p>
-        <article class="letter">
-          <div class="letter-mark">
-            <span>A note for you</span
-            ><svg viewBox="0 0 28 28" aria-hidden="true">
+  <body>
+    <main>
+      <div class="garden">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 300 400">
+            <g fill="none" stroke="#759367" stroke-width="3">
               <path
-                d="M14 24S2 17 3 9C4 2 12 3 14 8C17 2 25 3 25 10C25 17 14 24 14 24Z"
+                d="M149 380Q130 220 105 110M149 380Q190 220 208 170M149 380Q100 250 60 230"
               />
-            </svg>
-          </div>
-          <!-- Personalize the apology and signature here. -->
-          <h2 id="letter-title">I’m sorry.</h2>
-          <p>
-            For the hurt I caused, and for the words I didn’t get right. You
-            deserved more care from me.
-          </p>
-          <p>
-            I know a few flowers can’t undo that. I just wanted to begin with
-            something honest: I’m sorry, and I want to do better — in the little
-            things, every day.
-          </p>
-          <p>There’s no rush to reply. Take all the time and space you need.</p>
-          <p class="signature">With care, always.</p>
-          <details>
-            <summary>One more little thing</summary>
-            <p>
-              You matter to me. And when you feel ready, I’m here to listen.
-            </p>
-          </details>
-        </article>
-        <p class="postscript">
-          Some things need a little time. Flowers. Words. Us.
-        </p>
-      </section>
-      <footer class="footer">
-        <span>Made with care, just for you.</span
-        ><a href="#top">Back to the lilies <span aria-hidden="true">↑</span></a>
-      </footer>
+              <path
+                d="M143 320Q55 330 70 275Q123 276 143 320M149 285Q217 286 230 238Q179 241 149 285"
+                fill="#4e704c"
+              />
+            </g>
+            <g fill="#d395ac" stroke="#eac0cb">
+              <g id="flower">
+                <path
+                  d="M105 110Q30 130 37 76Q63 48 105 110M105 110Q52 45 83 25Q122 24 105 110M105 110Q113 20 142 40Q170 72 105 110M105 110Q187 57 177 105Q163 146 105 110M105 110Q153 167 119 174Q82 177 105 110M105 110Q49 183 37 143Q27 112 105 110"
+                />
+              </g>
+              <use href="#flower" transform="translate(125 65) scale(.8)" />
+              <use href="#flower" transform="translate(-16 149) scale(.72)" />
+            </g>
+          </svg>
+        </div>
+        <canvas
+          id="gl"
+          tabindex="0"
+          role="img"
+          aria-label="Pink lilies. Drag left or right, or use the arrow keys, to turn the flowers."
+          aria-describedby="garden-hint"
+        ></canvas>
+      </div>
+      <p class="hint" id="garden-hint">drag to turn</p>
+      <h1>sorrieeeeeeeee</h1>
+      <!-- Lucide drafting-compass, ISC license. See LICENSES/lucide-ISC.txt. -->
+      <span class="compass"
+        ><svg
+          role="img"
+          aria-label="Drawing compass"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m12.99 6.74 1.93 3.44" />
+          <path d="M19.136 12a10 10 0 0 1-14.271 0" />
+          <path d="m21 21-2.16-3.84" />
+          <path d="m3 21 8.02-14.26" />
+          <circle cx="12" cy="5" r="2" />
+        </svg>
+      </span>
     </main>
     <script>
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      let motionPaused = reducedMotion.matches;
-      const garden = { reset() {}, bloom() {} };
-      const motionButton = document.getElementById('motion');
-      function updateMotionButton() {
-        motionButton.textContent = motionPaused
-          ? 'Resume motion'
-          : 'Pause motion';
-        motionButton.setAttribute('aria-pressed', String(motionPaused));
-      }
-      function toggleMotion() {
-        motionPaused = !motionPaused;
-        updateMotionButton();
-      }
-      motionButton.addEventListener('click', toggleMotion);
-      reducedMotion.addEventListener('change', (e) => {
-        motionPaused = e.matches;
-        updateMotionButton();
-      });
-      updateMotionButton();
-      document
-        .getElementById('reset')
-        .addEventListener('click', () => garden.reset());
-      document
-        .getElementById('bloom')
-        .addEventListener('click', () => garden.bloom());
       function initGarden() {
         const TAU = Math.PI * 2;
         const cv = document.getElementById('gl');
         const gl = cv.getContext('webgl', { antialias: true, alpha: true });
         if (!gl) throw new Error('WebGL is unavailable');
-        const density = matchMedia('(max-width: 600px)').matches ? 0.55 : 0.85;
 
         let _s = 20261110;
         function rand() {
@@ -866,7 +342,7 @@
                 rnd(-0.8, 0.8),
                 rnd(0.004, 0.011) * o.L,
               ]);
-          for (let i = 0; i < nPts * density; i++) {
+          for (let i = 0; i < nPts; i++) {
             const u = Math.pow(rand(), 0.85),
               v = rnd(-1, 1),
               av = Math.abs(v);
@@ -948,7 +424,7 @@
             put(PTS, W, c, [0, 0, 0], rand(), 0);
             if (i % 14 === 0) surfSamples.push(W);
           }
-          for (let i = 0; i < nHair * density; i++) {
+          for (let i = 0; i < nHair; i++) {
             const u = 0.06 + 0.94 * Math.pow(rand(), 0.8),
               v = rand() < 0.5 ? -1 : 1;
             const P = S.pos(u, v),
@@ -1245,7 +721,7 @@
 
         const VS = `
 attribute vec3 aPos, aCol, aVec; attribute vec2 aSF;
-uniform mat3 uR; uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uBloom;
+uniform mat3 uR; uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair;
 varying vec4 vC;
 vec3 flow(vec3 p, float t){
   return vec3(
@@ -1262,7 +738,6 @@ void main(){
   vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0));
   hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0));
   p += tip * hv;
-  p += normalize(aPos + vec3(0.001)) * uBloom * (0.25 + s * 0.55);
   vec3 q = uR * p;
   float w = 6.0 - q.z;
   gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.22)*uF, (-q.z*0.15 - uBias)*w, w);
@@ -1296,7 +771,6 @@ void main(){
           'uAlpha',
           'uBias',
           'uHair',
-          'uBloom',
         ])
           U[n] = gl.getUniformLocation(prog, n);
 
@@ -1321,6 +795,7 @@ void main(){
         }
 
         let W, H, DPR;
+        let needsRender = true;
         function resize() {
           const box = cv.getBoundingClientRect();
           W = box.width;
@@ -1329,6 +804,7 @@ void main(){
           cv.width = Math.round(W * DPR);
           cv.height = Math.round(H * DPR);
           gl.viewport(0, 0, cv.width, cv.height);
+          needsRender = true;
         }
         new ResizeObserver(resize).observe(cv);
         resize();
@@ -1362,46 +838,32 @@ void main(){
             rotation.tx += e.key === 'ArrowLeft' ? -0.2 : 0.2;
             e.preventDefault();
           }
-          if (e.code === 'Space') {
-            toggleMotion();
-            e.preventDefault();
-          }
         });
         let t = 0,
           last = performance.now(),
-          bloom = 0,
-          bloomTarget = 0,
           visible = true;
         new IntersectionObserver((entries) => {
           visible = entries[0].isIntersecting;
         }).observe(cv);
-        garden.reset = () => {
-          rotation.tx = 0;
-          rotation.ty = 0;
-          bloomTarget = 0;
-        };
-        garden.bloom = () => {
-          bloomTarget = 1;
-        };
         cv.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
           document.querySelector('.garden').classList.add('unavailable');
-          document.getElementById('garden-hint').textContent =
-            'The garden is resting. Reload to bring it back.';
         });
         function frameLoop(now) {
           requestAnimationFrame(frameLoop);
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
           if (!visible || document.hidden || gl.isContextLost()) return;
-          if (!motionPaused) t += dt;
+          const turning = Math.abs(rotation.tx - rotation.x) > 0.0001;
+          if (reducedMotion.matches && !needsRender && !turning) return;
+          needsRender = false;
+          if (!reducedMotion.matches) t += dt;
           const ease = 1 - Math.exp(-dt * 9);
           rotation.x += (rotation.tx - rotation.x) * ease;
           rotation.y += (rotation.ty - rotation.y) * ease;
-          bloom += (bloomTarget - bloom) * ease;
-          if (bloom > 0.95) bloomTarget = 0;
           const ay =
-            (motionPaused ? 0 : Math.sin(t * 0.23) * 0.08) + rotation.x;
+            (reducedMotion.matches ? 0 : Math.sin(t * 0.23) * 0.08) +
+            rotation.x;
           const ax = rotation.y;
           const cy = Math.cos(ay),
             sy = Math.sin(ay),
@@ -1417,13 +879,12 @@ void main(){
           gl.uniformMatrix3fv(U.uR, false, R);
           gl.uniform1f(U.uT, t);
           gl.uniform1f(U.uAsp, asp);
-          gl.uniform1f(U.uF, Math.min(2.7, (6 * asp) / 4.4));
+          gl.uniform1f(U.uF, Math.min(2.5, (6 * asp) / 2.15));
           gl.uniform1f(
             U.uPs,
             Math.max(1.35, (Math.min(cv.height, cv.width * 1.2) / 900) * 2.5)
           );
           gl.uniform1f(U.uHair, 1.0 + 0.35 * Math.sin(t * 0.55));
-          gl.uniform1f(U.uBloom, bloom * (reducedMotion.matches ? 0.08 : 0.42));
           gl.disable(gl.BLEND);
           gl.depthMask(true);
           gl.uniform1f(U.uAlpha, 1);
@@ -1447,10 +908,6 @@ void main(){
         initGarden();
       } catch (error) {
         document.querySelector('.garden').classList.add('unavailable');
-        document.getElementById('garden-hint').textContent =
-          'A little bouquet, just for you.';
-        for (const button of document.querySelectorAll('.controls button'))
-          button.hidden = true;
         document.getElementById('gl').tabIndex = -1;
         console.warn('The animated garden could not start:', error.message);
       }
