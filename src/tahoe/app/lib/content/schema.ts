@@ -80,6 +80,9 @@ export const portfolioSchema = z.object({
         tags: z.array(z.string()).default([]),
         link: url.optional(),
         github: url.optional(),
+        featured: z.boolean().optional(),
+        license: z.string().nullish(),
+        collaborators: z.array(z.string()).optional(),
         caseStudy: caseStudySchema.optional(),
       })
     )

@@ -2,6 +2,7 @@
 
 import { useMobile } from "../../hooks/use-mobile";
 import Draggable from "react-draggable";
+import GlassSurface from "@/components/glass/glass-surface";
 import React, { memo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { App } from "../../lib/apps";
@@ -136,6 +137,7 @@ const Window: React.FC<WindowProps> = ({
           }}
           transition={{ type: "spring", stiffness: 420, damping: 38 }}
         >
+          <GlassSurface variant="window" />
           {!isMobile && (
             <WindowControls
               isFocused={isFocused}

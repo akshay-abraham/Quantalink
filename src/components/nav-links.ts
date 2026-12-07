@@ -1,16 +1,5 @@
-/**
- * @file src/components/nav-links.ts
- * @description Single source of truth for the app's primary navigation
- *              links, shared between DesktopNav and MobileNav. Previously
- *              this array was duplicated in both files (correctly, but
- *              identically apart from the "Skills" vs "Skills & Technologies"
- *              label) -- a real risk if a route is ever added to one and
- *              forgotten in the other. `shortLabel` preserves that
- *              intentional difference: mobile's fanned-out icons need the
- *              compact text, desktop's roomier pill can afford the fuller one.
- */
 import type { LucideIcon } from 'lucide-react';
-import { Home, User, Code, Star } from 'lucide-react';
+import { Home, User, Code, Star, FileText } from 'lucide-react';
 
 export interface NavLink {
   href: string;
@@ -26,9 +15,10 @@ export const navLinks: NavLink[] = [
   { href: '/about', label: 'Journey', shortLabel: 'Journey', icon: User },
   {
     href: '/skills',
-    label: 'Skills & Technologies',
+    label: 'Skills',
     shortLabel: 'Skills',
     icon: Code,
   },
   { href: '/projects', label: 'Projects', shortLabel: 'Projects', icon: Star },
+  { href: '/resume', label: 'Résumé', shortLabel: 'Résumé', icon: FileText },
 ];

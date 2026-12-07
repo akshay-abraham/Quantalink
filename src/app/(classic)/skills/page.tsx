@@ -6,11 +6,11 @@ import { pageSocialMetadata } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Skills & Technologies | Akshay Abraham',
   description:
-    'Explore the languages, frameworks, and tools Akshay Abraham uses across web, Android, AI, and embedded projects.',
+    'Explore the languages, frameworks, and tools Akshay Abraham uses across web, Android, native Linux, AI, and embedded projects.',
   alternates: { canonical: '/skills' },
   ...pageSocialMetadata(
     'Skills & Technologies | Akshay Abraham',
-    'The tools Akshay Abraham uses across web, Android, AI, and embedded projects.',
+    'The tools Akshay Abraham uses across web, Android, native Linux, AI, and embedded projects.',
     '/skills'
   ),
 };

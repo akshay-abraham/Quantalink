@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "../../components/glass/glass.css";
 @source "./";
 @config "../tailwind.config.ts";
 @custom-variant dark (&:where(.dark, .dark *));

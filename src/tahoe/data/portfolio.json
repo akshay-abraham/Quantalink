@@ -1,26 +1,20 @@
 {
   "site": {
     "title": "Akshay Abraham — Student & Builder",
-    "description": "Explore the projects, learning journey, and ideas of Akshay Abraham, a student and builder from Kottayam creating Lyra, Mitra, and MNEMO."
+    "description": "Software projects by Akshay Abraham, a student in Kottayam building Lyra, Mitra, Blab, and Rustle."
   },
   "profile": {
     "name": "Akshay Abraham",
     "initials": "AK",
     "username": "akshay-abraham",
     "role": "Student & Builder",
-    "summary": "I’m a student and builder based in Kottayam, India — creating useful systems around learning and care. I listen to people, learn by making, and keep improving what I build.",
+    "summary": "I’m Akshay, a student in Kottayam, India. I build learning tools, care systems, and native Linux software.",
     "intro": [
-      "I’m Akshay Abraham (Akshay K Rooben Abraham), a student and builder from Kottayam. User empathy shapes how I work: understanding someone’s needs and thinking through the whole experience.",
-      "Lyra is my primary focus. It helps students work through problems and develop their reasoning. Alongside it, I’m building Mitra as a wearable companion and caretaker system and MNEMO as a voice-first knowledge companion for Obsidian."
+      "Lyra is my primary focus: an AI learning system that helps students reason through problems.",
+      "I’m also building Mitra, a wearable caretaker system, with Chris V Jacob. My Linux projects include Blab for dictation and Rustle for offline reading and listening.",
+      "MNEMO connects voice recordings to notes in Obsidian. M57 explores digital habits on Android, and NEPHRA connects sensors to hydration tracking."
     ],
-    "focus": [
-      "Lyra",
-      "TypeScript",
-      "React",
-      "Python",
-      "Kotlin",
-      "AI for learning"
-    ],
+    "focus": ["Lyra", "Rust", "TypeScript", "React", "Kotlin", "Linux"],
     "careerStart": "2025-10",
     "email": "akshay@lyraedu.app",
     "cv": "/Portfolio.pdf",
@@ -37,44 +31,8 @@
       "company": "Independent projects",
       "role": "Student & Builder",
       "start": "2025-10",
-      "description": "Building Lyra as a guided learning system, Mitra as a wearable caretaker companion, and MNEMO as a voice-first knowledge companion. I share early versions, listen to people, and use that feedback to shape the work.",
-      "projects": [
-        {
-          "id": "lyra",
-          "name": "Lyra",
-          "link": "https://lyraedu.app",
-          "type": "AI & learning · Primary focus",
-          "role": "Creator",
-          "description": "An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.",
-          "tags": ["AI", "Learning", "TypeScript", "Next.js", "React"]
-        },
-        {
-          "id": "mitra",
-          "name": "Mitra",
-          "type": "Wearable companion & care · With Chris V Jacob",
-          "role": "Collaborator",
-          "description": "A wearable companion and caretaker system built around ESP32 devices, a home base, and a responsive caretaker app. Connects motion and location events, panic alerts, care routines, and a personal AI companion.",
-          "tags": ["Care", "ESP32", "Kotlin", "TypeScript", "React"]
-        },
-        {
-          "id": "mnemo",
-          "name": "MNEMO",
-          "type": "Voice & knowledge · With Chris V Jacob",
-          "role": "Collaborator",
-          "description": "A voice-first knowledge companion for Obsidian. Turns recordings into organised, linked notes, with multilingual transcription, spoken recall, guided practice, and an offline recording queue.",
-          "tags": ["Voice", "Obsidian", "TypeScript", "SQLite"]
-        },
-        {
-          "id": "blab",
-          "name": "Blab",
-          "link": "https://crates.io/crates/blab",
-          "github": "https://github.com/akshay-abraham/blab",
-          "description": "Your mouth just got a keybinding. Hold, speak, release. A small Rust dictation tool with Groq Whisper, pause-aware transcription, and clipboard delivery. Built for Fedora KDE Wayland with a performance-first design.",
-          "tags": ["New", "Rust", "Linux", "Wayland", "Groq Whisper", "GPL v3"],
-          "type": "New · Linux dictation · GPL v3",
-          "role": "Creator"
-        }
-      ]
+      "description": "Independent software and hardware projects, from guided learning and care systems to native Linux tools. Lyra is my primary focus.",
+      "projects": ["Lyra", "Mitra", "Blab", "Rustle", "MNEMO"]
     }
   ],
   "projects": [
@@ -83,64 +41,86 @@
       "name": "Lyra",
       "link": "https://lyraedu.app",
       "company": "AI & learning · Primary focus",
-      "description": "An AI learning system that helps students work through problems and develop their reasoning. Built around guided learning, independent thinking, and feedback from students and educators.",
-      "tags": ["AI", "Learning", "TypeScript", "Next.js", "React"]
+      "description": "An AI learning system that guides students through problems and helps them develop their reasoning.",
+      "tags": ["AI", "Learning", "TypeScript", "Next.js", "React"],
+      "featured": true,
+      "license": null
+    },
+    {
+      "id": "mitra",
+      "name": "Mitra",
+      "company": "Wearable companion & care",
+      "description": "A caretaker system connecting ESP32 wearables, a home base, and a care app for motion events, location, and panic alerts.",
+      "tags": ["Care", "ESP32", "Kotlin", "TypeScript", "React"],
+      "featured": true,
+      "collaborators": ["Chris V Jacob"]
     },
     {
       "id": "blab",
       "name": "Blab",
       "link": "https://crates.io/crates/blab",
       "github": "https://github.com/akshay-abraham/blab",
-      "company": "New · Linux dictation · GPL v3",
-      "description": "Your mouth just got a keybinding. Hold, speak, release. A small Rust dictation tool with Groq Whisper, pause-aware transcription, and clipboard delivery. Built for Fedora KDE Wayland with a performance-first design.",
-      "tags": ["New", "Rust", "Linux", "Wayland", "Groq Whisper", "GPL v3"]
+      "company": "Linux dictation",
+      "description": "Hold a shortcut, speak, and release to transcribe. A Rust dictation tool for Linux with Groq Whisper, pause-aware transcription, and clipboard delivery.",
+      "tags": ["Rust", "Linux", "Wayland", "Ratatui", "Tokio", "Groq Whisper"],
+      "license": "GPL v3"
     },
     {
-      "id": "mitra",
-      "name": "Mitra",
-      "company": "Wearable companion & care · With Chris V Jacob",
-      "description": "A wearable companion and caretaker system built around ESP32 devices, a home base, and a responsive caretaker app. Connects motion and location events, panic alerts, care routines, and a personal AI companion.",
-      "tags": ["Care", "ESP32", "Kotlin", "TypeScript", "React"]
+      "id": "rustle",
+      "name": "Rustle",
+      "company": "Offline reading & audio",
+      "description": "A native Linux reader for your own Economist EPUB and audio editions. Read and listen offline, follow linked articles, and keep your progress locally.",
+      "github": "https://github.com/akshay-abraham/rustle",
+      "link": "https://github.com/akshay-abraham/rustle",
+      "license": "GPL v3",
+      "tags": ["Rust", "GPUI", "SQLite", "libmpv", "Linux", "EPUB"]
     },
     {
       "id": "driver-guard",
       "name": "Driver Guard",
       "company": "Computer vision · Open source",
-      "description": "A local driver-monitoring dashboard built with Python, OpenCV, MediaPipe, and FastAPI. Uses webcam-based eye and mouth tracking to detect fatigue signs and issue alerts, with optional ESP32 integration.",
+      "description": "A local webcam dashboard that tracks eyes and mouth movement to flag fatigue, with optional ESP32 alerts.",
       "tags": ["Python", "OpenCV", "MediaPipe", "FastAPI"],
-      "github": "https://github.com/akshay-abraham/driver_guard"
+      "github": "https://github.com/akshay-abraham/driver_guard",
+      "license": "MIT"
     },
     {
       "id": "m57",
       "name": "M57",
       "company": "Android · Digital wellbeing",
-      "description": "A native Android app exploring focused digital habits through configurable AI-app redirection to Lyra, short-video controls, and on-device family browsing filters.",
+      "description": "An Android app with configurable redirection to Lyra, short-video controls, and on-device family browsing filters.",
       "tags": ["Android", "Kotlin", "Digital wellbeing"],
-      "github": "https://github.com/lyraedu/m57"
+      "github": "https://github.com/lyraedu/m57",
+      "featured": true,
+      "license": "AGPL v3 / GPL v3"
     },
     {
       "id": "mnemo",
       "name": "MNEMO",
-      "company": "Voice & knowledge · With Chris V Jacob",
-      "description": "A voice-first knowledge companion for Obsidian. Turns recordings into organised, linked notes, with multilingual transcription, spoken recall, guided practice, and an offline recording queue.",
-      "tags": ["Voice", "Obsidian", "TypeScript", "SQLite"]
+      "company": "Voice & knowledge",
+      "description": "A voice-first Obsidian companion that turns recordings into linked notes, with multilingual transcription, spoken recall, and an offline recording queue.",
+      "tags": ["Voice", "Obsidian", "TypeScript", "SQLite"],
+      "collaborators": ["Chris V Jacob"]
     },
     {
       "id": "nephra",
-      "name": "NEPHRA · Smart Water Bottle System",
-      "company": "Hardware · With Adwaith R Krishna US",
-      "description": "A smart water bottle system with ESP32, copper tape sensor, and MPU6050, featuring mobile app integration, hydration tracking, and cloud AI analytics.",
+      "name": "NEPHRA",
+      "company": "Connected hardware",
+      "description": "An ESP32 water bottle with copper tape and motion sensors, mobile hydration tracking, and cloud analytics.",
       "tags": ["ESP32", "Arduino", "IoT", "Hydration"],
-      "github": "https://github.com/akshay-abraham/NEPHRA"
+      "github": "https://github.com/akshay-abraham/NEPHRA",
+      "collaborators": ["Adwaith R Krishna US"],
+      "license": "MIT"
     },
     {
       "id": "personal-website",
-      "name": "Personal website",
-      "company": "Portfolio · Open source",
-      "description": "My personal portfolio, built with Next.js and TypeScript. Brings together projects, skills, and my journey with an interactive background and a responsive interface.",
+      "name": "Quantalink",
+      "company": "Personal website",
+      "description": "This portfolio pairs a Next.js website with an interactive macOS-style desktop. Projects, skills, and notes share one content source.",
       "tags": ["Next.js", "TypeScript", "React"],
       "link": "https://akshayabraham.vercel.app",
-      "github": "https://github.com/akshay-abraham/Quantalink"
+      "github": "https://github.com/akshay-abraham/Quantalink",
+      "license": "GPL v3"
     },
     {
       "id": "tachyon-dots",
@@ -161,7 +141,7 @@
       "link": "https://lnkd.in/p/d3JYpKx4"
     },
     {
-      "title": "HackTVM Access Point · 1st place",
+      "title": "HackTVM Access Point · 1st by points among Phase 2 qualifiers",
       "event": "HackTVM Access Point",
       "date": "October 2026",
       "description": "With Chris V Jacob, shaped the first versions of Mitra and MNEMO in seven hours and finished first by points among the five teams advancing to Phase 2."
@@ -189,11 +169,12 @@
   ],
   "skills": {
     "Languages": [
-      "C",
-      "Python",
-      "JavaScript",
+      "Rust",
       "TypeScript",
+      "Python",
       "Kotlin",
+      "JavaScript",
+      "C",
       "HTML",
       "CSS"
     ],
@@ -206,6 +187,15 @@
       "FastAPI",
       "Android"
     ],
+    "Native & Linux": [
+      "GPUI",
+      "Ratatui",
+      "Tokio",
+      "libmpv",
+      "Wayland",
+      "Fedora Linux",
+      "KDE Plasma"
+    ],
     "AI & data": [
       "LangChain",
       "OpenCV",
@@ -214,14 +204,13 @@
       "PostgreSQL",
       "SQLite"
     ],
-    "Hardware & platforms": [
+    "Hardware & tools": [
       "Arduino",
       "ESP32 / ESP8266",
       "Git",
       "Docker",
       "Vercel",
-      "Fedora Linux",
-      "KDE Plasma"
+      "Arch Linux"
     ]
   },
   "system": {
@@ -267,11 +256,29 @@
       }
     ],
     "welcome": {
-      "title": "Welcome to Akshay’s desktop 👋",
-      "body": "Explore my projects in Finder, moments in Photos, and more from the Dock. Press ⌘K or Ctrl+K to search."
+      "title": "Akshay’s portfolio",
+      "body": "Open Projects in Finder or read a project in Notes. Photos has the journey; Terminal has projects and skills. Press ⌘K or Ctrl+K to search."
     },
     "browser": {
       "homepage": "https://akshayabraham.vercel.app"
     }
+  },
+  "resume": {
+    "headline": "Student developer",
+    "summary": "Class 12 PCMB student from Kottayam building Lyra, an AI learning tool that helps students reason through problems. Started with Arduino and ESP projects, then moved into programming, web development, and AI through CS50, Scrimba, and independent projects.",
+    "education": {
+      "school": "Girideepam Bethany Central School, Kottayam",
+      "qualification": "Class 12 · Physics, Chemistry, Mathematics & Biology",
+      "activities": "Student Council"
+    },
+    "coursework": ["CS50x", "CS50P", "CS50W", "Scrimba"],
+    "languages": [
+      "English · Full professional proficiency",
+      "Malayalam · Native or bilingual",
+      "Hindi · Limited working proficiency",
+      "German · Elementary proficiency"
+    ],
+    "selectedProjects": ["lyra", "mitra", "blab", "rustle", "m57"],
+    "source": "https://www.linkedin.com/in/akshayabraham37/"
   }
 }

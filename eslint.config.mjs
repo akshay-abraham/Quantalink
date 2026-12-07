@@ -22,5 +22,10 @@ export default defineConfig([
       'react-hooks/preserve-manual-memoization': 'off',
     },
   },
-  globalIgnores(['.next/**', 'public/sitemap*.xml']),
+  globalIgnores([
+    '.next/**',
+    '.taste-skill/**',
+    'public/assets/**',
+    'public/sitemap*.xml',
+  ]),
 ]);

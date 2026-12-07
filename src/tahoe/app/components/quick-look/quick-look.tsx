@@ -1,5 +1,6 @@
 "use client";
 
+import GlassSurface from "@/components/glass/glass-surface";
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -59,6 +60,7 @@ const QuickLook: React.FC<QuickLookProps> = ({ item, onClose }) => {
           exit={{ opacity: 0, scale: 0.85, x: "-50%", y: "-50%" }}
           transition={{ type: "spring", stiffness: 500, damping: 38 }}
         >
+          <GlassSurface />
           <div className="h-11 shrink-0 flex items-center gap-2 px-3">
             <button
               onClick={onClose}

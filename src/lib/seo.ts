@@ -1,3 +1,5 @@
+import portfolio from '@/tahoe/data/portfolio.json';
+
 export const siteUrl = 'https://akshayabraham.vercel.app';
 export const socialImage = '/akshay-abraham-portfolio.png';
 
@@ -24,8 +26,12 @@ export const personJsonLd = {
     width: 640,
     height: 640,
   },
-  description:
-    'Student and builder from Kottayam creating Lyra, MNEMO, and Mitra.',
+  description: portfolio.resume.summary,
+  knowsAbout: Object.values(portfolio.skills).flat(),
+  affiliation: {
+    '@type': 'EducationalOrganization',
+    name: portfolio.resume.education.school,
+  },
   homeLocation: {
     '@type': 'Place',
     name: 'Kottayam, Kerala, India',

@@ -120,7 +120,7 @@ export const buildFileEntries = ({
     open: { type: "app", app: "preview" },
     info: {
       subtitle: "PDF Document",
-      description: `Curriculum vitae of ${profile.name}.`,
+      description: `Résumé of ${profile.name}: projects, education, awards, and skills.`,
       tags: [],
     },
   };
@@ -153,7 +153,8 @@ export const buildFileEntries = ({
       },
     },
     ...experience.projects.flatMap<FileEntry>((project) =>
-      typeof project === "string"
+      typeof project === "string" ||
+      projects.some((item) => item.id === project.id)
         ? []
         : [
             {
@@ -179,22 +180,28 @@ export const buildFileEntries = ({
     ),
   ]);
 
+  const projectIcons: Record<string, string> = {
+    lyra: "/projects/lyra.svg",
+    blab: "/projects/blab.svg",
+    rustle: "/projects/rustle.svg",
+    m57: "/projects/m57.png",
+  };
   const projectEntries = projects.map<FileEntry>((project) => ({
     id: project.id,
     name: project.name,
     kind: "Folder",
-    icon: FolderIcon,
+    icon: projectIcons[project.id] ?? FolderIcon,
     canTrash: true,
     canRename: true,
     open:
       project.link || project.github
         ? { type: "url", url: project.link ?? project.github! }
-        : { type: "none" },
+        : { type: "app", app: "notes", payload: `project:${project.id}` },
     info: {
       subtitle: project.company,
       description: project.description,
       tags: project.tags,
-      link: project.link,
+      link: project.link ?? project.github,
     },
   }));
 

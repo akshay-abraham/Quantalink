@@ -53,13 +53,17 @@ describe("file system", () => {
     ]);
   });
 
-  it("only opens projects that have a link", () => {
+  it("opens public links and gives unlinked projects a readable project note", () => {
     const [rocket, secret] = entries.projects;
     expect(rocket.open).toEqual({
       type: "url",
       url: "https://example.com/rocket",
     });
-    expect(secret.open).toEqual({ type: "none" });
+    expect(secret.open).toEqual({
+      type: "app",
+      app: "notes",
+      payload: "project:secret",
+    });
   });
 
   it("protects applications and folders from rename and trash", () => {
@@ -68,7 +72,7 @@ describe("file system", () => {
     expect(finder.canRename).toBe(false);
   });
 
-  it("keeps experience projects distinct from projects with the same ID", () => {
+  it("lists a project once when it also appears in experience", () => {
     const overlapping = createContent({
       experiences: [
         {
@@ -96,7 +100,7 @@ describe("file system", () => {
       fileState()
     );
     expect(ids(tagItems)).toContain("rocket");
-    expect(ids(tagItems)).toContain("experience-project:acme:rocket");
+    expect(ids(tagItems)).not.toContain("experience-project:acme:rocket");
     expect(new Set(ids(tagItems)).size).toBe(tagItems.length);
   });
 

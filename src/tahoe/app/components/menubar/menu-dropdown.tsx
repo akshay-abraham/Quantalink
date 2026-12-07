@@ -1,5 +1,6 @@
 "use client";
 
+import GlassSurface from "@/components/glass/glass-surface";
 import React, { useEffect, useState } from "react";
 import Symbol from "../symbol";
 import { cn } from "../../lib/utils";
@@ -79,6 +80,7 @@ const MenuDropdown: React.FC<MenuDropdownProps> = ({
       )}
       onMouseLeave={() => selected === null && setHighlighted(null)}
     >
+      <GlassSurface />
       {entries.map((entry, index) =>
         entry === "separator" ? (
           <div

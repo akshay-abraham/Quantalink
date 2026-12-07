@@ -2,3 +2,5 @@
 node_modules
 public/sitemap*.xml
 package-lock.json
+public/assets
+.taste-skill

@@ -11,6 +11,10 @@ module.exports = {
         '/events/akshay-abraham-hack4future-2025.webp',
         '/events/akshay-abraham-yc-startup-school-india.webp',
       ],
+      '/projects': [
+        '/projects/m57.png',
+        '/events/akshay-abraham-hacktvm-access-point-2026.webp',
+      ],
       '/about': [
         '/events/akshay-abraham-first-presentation.webp',
         '/events/akshay-abraham-hack4future-2025.webp',

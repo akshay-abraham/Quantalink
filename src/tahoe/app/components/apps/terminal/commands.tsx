@@ -20,6 +20,7 @@ type Command = {
 
 const files: Record<string, (context: CommandContext) => React.ReactNode> = {
   "about.txt": ({ content }) => content.profile.summary,
+  "projects.txt": (context) => commands.projects.run([], context),
   "skills.txt": (context) => commands.skills.run([], context),
   "contact.txt": (context) => commands.contact.run([], context),
 };
@@ -155,6 +156,7 @@ export const commands: Record<string, Command> = {
           <div key={project.id}>
             <Accent>{project.name}</Accent>{" "}
             <span className="text-neutral-500">- {project.company}</span>
+            <p className="text-neutral-400 pl-3 mb-2">{project.description}</p>
           </div>
         ))}
         <div className="mt-1 text-neutral-500">

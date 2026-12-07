@@ -110,20 +110,19 @@ const ChecklistItem: React.FC<{ id: string; children: React.ReactNode }> = ({
 const buildNotes = ({
   profile,
   experiences,
+  projects,
   skills,
   awards,
   contributions,
 }: PortfolioContent): Note[] => [
   {
     id: "hello",
-    title: "Hello 👋",
+    title: "About Akshay",
     date: "Pinned",
     preview: profile.summary,
     content: (
       <>
-        <p>
-          I&apos;m {profile.name}. {profile.summary}
-        </p>
+        <p>{profile.summary}</p>
         {profile.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -153,6 +152,38 @@ const buildNotes = ({
       </>
     ),
   },
+  ...projects.map((project) => ({
+    id: `project:${project.id}`,
+    title: project.name,
+    date: project.company,
+    preview: `${project.description} ${project.tags.join(" ")}`,
+    content: (
+      <>
+        <p>{project.description}</p>
+        <p className="text-neutral-500 dark:text-neutral-400">
+          {project.tags.join(" · ")}
+        </p>
+        {!!project.collaborators?.length && (
+          <p>Built with {project.collaborators.join(", ")}.</p>
+        )}
+        {project.link && project.link !== project.github && (
+          <p>
+            <ExternalLink href={project.link}>
+              Visit {project.name} ↗
+            </ExternalLink>
+          </p>
+        )}
+        {project.github && (
+          <p>
+            <ExternalLink href={project.github}>
+              Read {project.name} source on GitHub ↗
+            </ExternalLink>
+          </p>
+        )}
+        {project.license && <p>{project.license}</p>}
+      </>
+    ),
+  })),
   ...experiences.map((experience) => ({
     id: experience.id,
     title: experience.company,
@@ -170,39 +201,10 @@ const buildNotes = ({
           )
         </p>
         <p>{experience.description}</p>
-        {experience.projects.length > 0 && (
-          <>
-            <h3 className="font-semibold">Shipped & Contributed Products</h3>
-            <ul className="list-disc pl-5 space-y-2">
-              {experience.projects.map((project) =>
-                typeof project === "string" ? (
-                  <li key={project}>{project}</li>
-                ) : (
-                  <li key={project.id}>
-                    <span className="font-semibold">
-                      {project.link ? (
-                        <ExternalLink href={project.link}>
-                          {project.name}
-                        </ExternalLink>
-                      ) : (
-                        project.name
-                      )}
-                    </span>
-                    {project.type && (
-                      <span className="text-neutral-500 dark:text-neutral-400">
-                        {" "}
-                        · {project.type}
-                      </span>
-                    )}
-                    <div className="text-13 text-black/75 dark:text-white/75 mt-0.5">
-                      {project.description}
-                    </div>
-                  </li>
-                )
-              )}
-            </ul>
-          </>
-        )}
+        <p>
+          Project details are listed in the individual project notes and in
+          Finder’s Projects folder.
+        </p>
         {experience.link && (
           <p>
             <ExternalLink href={experience.link}>
@@ -267,7 +269,7 @@ const buildNotes = ({
   {
     id: "awards",
     title: "Honors & Awards",
-    date: awards[0].date,
+    date: awards[0]?.date ?? "Recognition",
     preview: awards.map((award) => award.title).join(", "),
     content: (
       <>

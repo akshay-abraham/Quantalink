@@ -47,3 +47,7 @@ firebase-debug.log
 firestore-debug.log
 public/sitemap.xml
 public/sitemap-0.xml
+
+# Local design check artifacts
+.taste-skill/*
+!.taste-skill/plan.md
