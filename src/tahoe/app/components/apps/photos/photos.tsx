@@ -94,25 +94,37 @@ export default function Photos() {
         sections={sidebarSections}
         selectedId={year}
         onSelect={chooseYear}
-        header={
-          <div className="px-4 pb-5 pt-2">
-            <p className="text-19 font-semibold tracking-tight">Photos</p>
-            <p className="mt-0.5 text-11 text-black/45 dark:text-white/45">
-              Your moments, in one place
-            </p>
-          </div>
-        }
       />
       <div className="photos-content flex min-w-0 flex-1 flex-col bg-white dark:bg-[#282025]">
         <Toolbar
           hasControls
-          title={year === "all" ? "All Photos" : year}
+          title={
+            <div className="photos-library-title">
+              <span>{year === "all" ? "Library" : year}</span>
+              <span>{visible.length} photos</span>
+            </div>
+          }
+          center={
+            <ToolbarGroup
+              glass
+              className="photos-view-switch"
+              label="Photo library views"
+            >
+              {["all", ...years].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={year === item}
+                  onClick={() => chooseYear(item)}
+                >
+                  {item === "all" ? "All Photos" : item}
+                </button>
+              ))}
+            </ToolbarGroup>
+          }
           className="photos-toolbar border-b border-black/[0.06] dark:border-white/[0.07]"
           trailing={
             <div className="flex items-center gap-2 pr-1">
-              <span className="photos-count text-11 text-black/45 dark:text-white/45">
-                {visible.length} {visible.length === 1 ? "photo" : "photos"}
-              </span>
               {isSearching ? (
                 <ToolbarGroup className="gap-1.5 px-3 ring-[3px] ring-[#0a84ff]/40">
                   <Symbol
@@ -165,20 +177,7 @@ export default function Photos() {
             </div>
           }
         />
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 pt-6 md:px-7">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-black/[0.07] pb-5 dark:border-white/[0.08]">
-            <div>
-              <p className="text-10 font-semibold uppercase tracking-[.18em] text-[#817184] dark:text-[#c8accb]">
-                {year === "all" ? "The collection" : "From the archive"}
-              </p>
-              <h2 className="mt-1 text-28 font-semibold tracking-tight">
-                {year === "all" ? "Along the way" : `Moments from ${year}`}
-              </h2>
-              <p className="mt-1 text-12 text-black/50 dark:text-white/50">
-                People, projects, and moments worth remembering.
-              </p>
-            </div>
-          </div>
+        <div className="photos-library min-h-0 flex-1 overflow-y-auto">
           <div className="mb-4 flex gap-2 photos-mobile-years">
             {["all", ...years].map((item) => (
               <button
@@ -197,18 +196,14 @@ export default function Photos() {
             ))}
           </div>
           {visible.length ? (
-            <div
-              className="photos-grid grid gap-2.5"
-              data-curated={
-                year === "all" && !query.trim() ? "true" : undefined
-              }
-            >
+            <div className="photos-grid grid gap-2.5">
               {visible.map((event) => (
                 <button
                   key={event.photo.src}
                   type="button"
                   onClick={() => setSelected(event.photo.src)}
                   aria-label={`View ${event.title}`}
+                  title={`${event.title} · ${event.tag}`}
                   className="photos-tile group relative overflow-hidden rounded-xl bg-[#ded9d5] text-left shadow-[0_3px_12px_rgba(0,0,0,0.09)] ring-1 ring-black/[0.04] outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(0,0,0,0.16)] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#0a84ff] dark:ring-white/[0.08]"
                 >
                   <Image
@@ -224,14 +219,6 @@ export default function Photos() {
                         "object-top"
                     )}
                   />
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-3.5 pb-3.5 pt-12 text-white">
-                    <span className="block truncate text-10 font-medium text-white/80">
-                      {event.tag}
-                    </span>
-                    <strong className="mt-1 block line-clamp-2 text-13 leading-tight drop-shadow-sm">
-                      {event.title}
-                    </strong>
-                  </span>
                 </button>
               ))}
             </div>

@@ -22,6 +22,7 @@
     "@radix-ui/react-dialog": "^1.3.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "@ybouane/liquidglass": "1.0.3",
     "clsx": "^2.1.1",
     "framer-motion": "^14.10.1",
     "lucide-react": "^1.62.0",
@@ -46,11 +47,15 @@
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^31.0.0",
     "next-sitemap": "^4.2.3",
+    "patch-package": "8.0.1",
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.0"
   },
-  "type": "module"
+  "type": "module",
+  "allowScripts": {
+    "@ybouane/liquidglass@1.0.3": true
+  }
 }

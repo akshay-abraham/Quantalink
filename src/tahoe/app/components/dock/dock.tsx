@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion, useMotionValue } from "framer-motion";
 import DockItem from "./dock-item";
+import LiquidGlassLayer from "../glass/liquid-glass";
 import AppIcon from "./app-icon";
 import Symbol from "../symbol";
 import { useDockItems } from "./use-dock-items";
@@ -17,8 +18,9 @@ const DesktopDock: React.FC<{ groups: DockItemData[][] }> = ({ groups }) => {
       aria-label="Dock"
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="mx-auto hidden md:flex h-[70px] items-end rounded-[26px] px-1.5 pb-[7px] bg-white/[0.18] dark:bg-black/[0.18] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25),0_10px_30px_rgba(0,0,0,0.25)]"
+      className="mac-dock mx-auto hidden md:flex h-[70px] items-end rounded-[26px] px-1.5 pb-[7px] bg-white/[0.18] dark:bg-black/[0.18] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.35),inset_0_1px_0_rgba(255,255,255,0.25),0_10px_30px_rgba(0,0,0,0.25)]"
     >
+      <LiquidGlassLayer material="dock" />
       {groups.map((items, index) => (
         <React.Fragment key={index}>
           {index > 0 && (

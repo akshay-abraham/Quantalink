@@ -1,5 +1,6 @@
 import React from "react";
 import Symbol from "../symbol";
+import LiquidGlassLayer from "../glass/liquid-glass";
 import { cn } from "../../lib/utils";
 import { useWindowFocus } from "./window-focus";
 
@@ -57,16 +58,24 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 export const ToolbarGroup: React.FC<{
   children: React.ReactNode;
   className?: string;
-}> = ({ children, className }) => (
-  <div
-    className={cn(
-      "flex items-center h-9 rounded-full px-1 bg-white/80 dark:bg-white/[0.07] shadow-[0_1px_3px_rgba(0,0,0,0.12),inset_0_0_0_0.5px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_3px_rgba(0,0,0,0.3),inset_0_0.5px_0_rgba(255,255,255,0.15),inset_0_0_0_0.5px_rgba(255,255,255,0.08)] backdrop-blur-xl",
-      className
-    )}
-  >
-    {children}
-  </div>
-);
+  glass?: boolean;
+  label?: string;
+}> = ({ children, className, glass = false, label }) => {
+  const isFocused = useWindowFocus();
+  return (
+    <div
+      role={label ? "group" : undefined}
+      aria-label={label}
+      className={cn(
+        "mac-toolbar-group relative isolate flex items-center h-9 rounded-full px-1 bg-white/80 dark:bg-white/[0.07] shadow-[0_1px_3px_rgba(0,0,0,0.12)] backdrop-blur-xl",
+        className
+      )}
+    >
+      {glass && <LiquidGlassLayer material="toolbar" active={isFocused} />}
+      {children}
+    </div>
+  );
+};
 
 interface ToolbarButtonProps {
   symbol: string;

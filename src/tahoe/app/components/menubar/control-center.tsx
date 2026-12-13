@@ -58,7 +58,7 @@ const ControlCenter: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.16, ease: [0.2, 0.9, 0.3, 1] }}
       style={{ transformOrigin: "top right" }}
-      className="absolute right-0 top-full mt-1 w-80 p-3 space-y-2.5 rounded-[24px] bg-[#f4f2f5]/70 dark:bg-[#2a2429]/60 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.35),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] text-black dark:text-white [text-shadow:none] font-normal z-50"
+      className="mac-floating-panel absolute right-0 top-full mt-1 w-80 p-3 space-y-2.5 rounded-[24px] bg-[#f4f2f5]/70 dark:bg-[#2a2429]/60 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.35),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] text-black dark:text-white [text-shadow:none] font-normal z-50"
     >
       <div className="grid grid-cols-2 gap-2.5">
         <div className="rounded-[18px] bg-white/50 dark:bg-white/[0.08] p-1 flex flex-col">

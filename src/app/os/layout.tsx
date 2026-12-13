@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import font from 'next/font/local';
 import '../../tahoe/app/globals.css';
+import '../../tahoe/app/materials.css';
 
 export const metadata: Metadata = {
   title: 'Akshay Tahoe desktop',

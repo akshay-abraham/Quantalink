@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Symbol from "../symbol";
+import LiquidGlassLayer from "../glass/liquid-glass";
 import AppIcon from "../dock/app-icon";
 import { SearchResult, buildSearchIndex, searchIndex } from "./search-index";
 import { useOpenTarget } from "../../hooks/use-open-file";
@@ -82,15 +83,28 @@ const Spotlight: React.FC = () => {
             <motion.div
               initial={{ scale: 0.97 }}
               animate={{ scale: 1 }}
-              className="rounded-[28px] bg-[#f4f2f5]/75 dark:bg-[#2a2429]/70 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] text-black dark:text-white overflow-hidden"
+              role="dialog"
+              aria-label="Spotlight"
+              className="mac-spotlight rounded-[28px] bg-[#f4f2f5]/75 dark:bg-[#2a2429]/70 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] text-black dark:text-white overflow-hidden"
             >
-              <div className="flex items-center gap-3 px-4 h-14">
+              <LiquidGlassLayer material="spotlight" />
+              <div className="mac-spotlight-search flex items-center gap-3 px-4 h-14">
                 <Symbol
                   name="magnifyingglass"
                   className="w-[22px] h-[22px] opacity-50"
                 />
                 <input
                   autoFocus
+                  aria-label="Spotlight search"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={!!query.trim()}
+                  aria-controls="spotlight-results"
+                  aria-activedescendant={
+                    results[activeIndex]
+                      ? `spotlight-${results[activeIndex].id}`
+                      : undefined
+                  }
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -98,9 +112,18 @@ const Spotlight: React.FC = () => {
                   className="flex-grow bg-transparent outline-none text-20 placeholder:text-neutral-400"
                 />
               </div>
+              {!query.trim() && (
+                <div className="mac-spotlight-hint">
+                  <span>Apps, projects, notes, and more</span>
+                  <kbd>esc</kbd>
+                </div>
+              )}
               {query.trim() && (
                 <div
                   ref={listRef}
+                  id="spotlight-results"
+                  role="listbox"
+                  aria-label="Search results"
                   className="max-h-80 overflow-y-auto border-t border-black/10 dark:border-white/10 p-2"
                 >
                   {results.length === 0 && (
@@ -116,6 +139,9 @@ const Spotlight: React.FC = () => {
                         </div>
                       )}
                       <div
+                        id={`spotlight-${result.id}`}
+                        role="option"
+                        aria-selected={index === activeIndex}
                         data-index={index}
                         onMouseMove={() => setActiveIndex(index)}
                         onClick={() => select(result)}

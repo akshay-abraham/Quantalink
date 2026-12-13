@@ -86,6 +86,8 @@ const Window: React.FC<WindowProps> = ({
         ref={windowRef}
         role="dialog"
         aria-label={app.title}
+        data-app={app.id}
+        data-fullscreen={state.isFullscreen || undefined}
         data-mobile-visible={isFocused && !state.isMinimized}
         className={cn(
           "app-window absolute top-0 left-0",

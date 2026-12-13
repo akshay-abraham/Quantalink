@@ -72,7 +72,7 @@ const MenuDropdown: React.FC<MenuDropdownProps> = ({
     <div
       role="menu"
       className={cn(
-        "absolute top-full mt-1 min-w-[240px] p-[5px] rounded-[13px] bg-[#f4f2f5]/80 dark:bg-[#2a2429]/75 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.35),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] ring-[0.5px] ring-black/30 text-13 font-normal [text-shadow:none] text-black dark:text-white [--menu-text:black] dark:[--menu-text:white] z-50 transition-opacity duration-[130ms]",
+        "mac-menu-panel absolute top-full mt-1 min-w-[240px] p-[5px] rounded-[13px] bg-[#f4f2f5]/80 dark:bg-[#2a2429]/75 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.35),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] ring-[0.5px] ring-black/30 text-13 font-normal [text-shadow:none] text-black dark:text-white [--menu-text:black] dark:[--menu-text:white] z-50 transition-opacity duration-[130ms]",
         isClosing && "opacity-0",
         selected !== null && "pointer-events-none",
         className

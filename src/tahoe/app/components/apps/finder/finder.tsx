@@ -220,7 +220,7 @@ const Finder: React.FC<AppProps> = ({ payload, openedAt }) => {
         }
       />
 
-      <div className="relative flex flex-col flex-grow min-w-0 bg-white dark:bg-[#282025]">
+      <div className="finder-content relative flex flex-col flex-grow min-w-0 bg-white dark:bg-[#282025]">
         <FinderToolbar
           title={getLocationTitle(location, username)}
           canGoBack={canGoBack(history)}

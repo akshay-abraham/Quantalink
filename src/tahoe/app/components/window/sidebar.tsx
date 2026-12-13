@@ -100,6 +100,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               {section.items.map((item) => (
                 <button
                   key={item.id}
+                  aria-current={selectedId === item.id ? "page" : undefined}
                   onClick={() => onSelect(item.id)}
                   onDragOver={(e) => {
                     if (

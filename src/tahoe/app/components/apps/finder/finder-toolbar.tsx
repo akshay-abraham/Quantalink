@@ -33,7 +33,7 @@ const FinderToolbar: React.FC<FinderToolbarProps> = ({
       className="max-sm:pl-[92px]"
       title={title}
       leading={
-        <ToolbarGroup>
+        <ToolbarGroup glass>
           <ToolbarButton
             symbol="chevron-left"
             title="Back"
