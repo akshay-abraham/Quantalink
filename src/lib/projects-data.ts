@@ -1,6 +1,7 @@
 /** Portfolio projects. Only set githubUrl for repositories meant to be linked. */
 export interface Project {
   title: string;
+  iconUrl?: string;
   description: string;
   githubUrl?: string;
   websiteUrl?: string;
@@ -21,6 +22,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Lyra',
+    iconUrl: '/projects/lyra.svg',
     websiteUrl: 'https://lyraedu.app',
     category: 'AI & learning · Primary focus',
     description:
@@ -29,6 +31,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Blab',
+    iconUrl: '/projects/blab.svg',
     category: 'Linux dictation · Rust',
     description:
       'Your mouth just got a keybinding. Hold, speak, release. 100% Rust, performance-first Linux dictation. Groq by default, pause-aware chunks while you talk, and no floating overlay. Copy your words or opt into automatic paste.',
@@ -41,7 +44,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/akshay-abraham/blab',
     websiteUrl: 'https://crates.io/crates/blab',
     license: 'GPL v3',
-    isFeatured: true,
+    isFeatured: false,
     isNew: true,
   },
   {
@@ -51,6 +54,15 @@ export const projects: Project[] = [
     description:
       'A complete caretaker system for people in the later stages of memory loss and those who care for them.',
     isFeatured: true,
+  },
+  {
+    title: 'Rustle',
+    iconUrl: '/projects/rustle.svg',
+    category: 'Offline reading & listening · Rust',
+    description:
+      'A native, offline Linux reader for your own editions of The Economist. Import EPUBs and audio, read and listen together, and pick up where you left off.',
+    githubUrl: 'https://github.com/akshay-abraham/rustle',
+    license: 'GPL v3',
   },
   {
     title: 'Driver Guard',

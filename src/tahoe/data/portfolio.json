@@ -103,6 +103,15 @@
       "tags": ["Care", "ESP32", "Kotlin", "TypeScript", "React"]
     },
     {
+      "id": "rustle",
+      "name": "Rustle",
+      "company": "Offline reading & listening · Rust",
+      "description": "A native, offline Linux reader for your own editions of The Economist. Import EPUBs and audio, read and listen together, and pick up where you left off.",
+      "github": "https://github.com/akshay-abraham/rustle",
+      "link": "https://github.com/akshay-abraham/rustle",
+      "tags": ["Rust", "Linux", "EPUB", "Audio", "Offline", "GPL v3"]
+    },
+    {
       "id": "driver-guard",
       "name": "Driver Guard",
       "company": "Computer vision · Open source",

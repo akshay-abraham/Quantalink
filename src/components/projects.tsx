@@ -38,6 +38,16 @@ export default function Projects({
               </span>
             </div>
             <h3 className="flex items-center gap-3">
+              {project.iconUrl && (
+                <Image
+                  src={project.iconUrl}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="size-[22px] shrink-0 object-contain"
+                  aria-hidden="true"
+                />
+              )}
               {project.title}
               {project.isNew && <span className="project-new-badge">New</span>}
             </h3>
