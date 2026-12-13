@@ -7,6 +7,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 /**
  * PageFooter component displays a copyright notice with the dynamically updated year.
@@ -27,6 +28,9 @@ export default function PageFooter() {
       className="w-full text-center p-4 mt-8 animate-fade-in"
       style={{ animationDelay: '1000ms' }}
     >
+      <Link href="/resume" className="action-text text-xs">
+        Résumé
+      </Link>
       <p className="text-xs text-foreground/50">
         Akshay Abraham &copy; {year || ''}
       </p>

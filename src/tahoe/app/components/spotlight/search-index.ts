@@ -74,7 +74,8 @@ export const buildSearchIndex = ({
       target: { type: "app", app: "notes", payload: experience.id },
     },
     ...experience.projects.flatMap<SearchResult>((project) =>
-      typeof project === "string"
+      typeof project === "string" ||
+      projects.some((item) => item.id === project.id)
         ? []
         : [
             {

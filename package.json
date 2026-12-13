@@ -13,7 +13,9 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm run format:check && npm run test"
+    "check": "npm run lint && npm run typecheck && npm run format:check && npm run test && node scripts/generate-resume.mjs --check",
+    "resume:generate": "node scripts/generate-resume.mjs",
+    "prebuild": "npm run resume:generate"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.20.0",

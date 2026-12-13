@@ -91,7 +91,7 @@ const SiteShell: React.FC<{
             ))}
             <li>
               <a href={profile.cv} className="hover:text-site-fg">
-                Portfolio overview (PDF)
+                Résumé (PDF)
               </a>
             </li>
             <li>

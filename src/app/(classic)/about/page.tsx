@@ -71,12 +71,14 @@ export default function AboutPage() {
           <p>
             <strong>Lyra is my primary focus</strong>, helping students reason
             through problems and build understanding. Alongside it, I’m building{' '}
-            <strong>MNEMO</strong> for people in the early stages of memory
-            loss, and <strong>Mitra</strong> as a caretaker system for later
-            stages.
+            <strong>Mitra</strong> as a wearable caretaker system and{' '}
+            <strong>MNEMO</strong> as a voice-first Obsidian companion with
+            Chris V Jacob. I also build <strong>Blab</strong> for Linux
+            dictation and <strong>Rustle</strong> for offline reading and
+            listening.
           </p>
           <Link href="/projects" className="action-text mt-4">
-            Explore the projects <ArrowUpRight size={17} aria-hidden="true" />
+            See projects <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -147,8 +149,8 @@ export default function AboutPage() {
       </section>
       <section className="journey-outro">
         <p>Always learning as I go.</p>
-        <Link href="/#contact" className="action-primary">
-          Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
+        <Link href="mailto:akshay@lyraedu.app" className="action-primary">
+          Email Akshay <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </section>
       <PageFooter />

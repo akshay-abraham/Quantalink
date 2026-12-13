@@ -22,7 +22,7 @@ const Preview: React.FC = () => {
           <div className="leading-tight">
             <div>Portfolio.pdf</div>
             <div className="text-11 font-normal text-black/50 dark:text-white/50">
-              Page 1 of 1
+              Professional résumé
             </div>
           </div>
         }
@@ -47,11 +47,11 @@ const Preview: React.FC = () => {
         rel="noopener noreferrer"
         className="md:hidden px-4 py-3 text-[#0a84ff] underline"
       >
-        Open portfolio overview in your browser
+        Open résumé in your browser
       </a>
       <iframe
         src={`${profile.cv}#view=FitH&toolbar=0&navpanes=0`}
-        title="Portfolio overview"
+        title="Akshay Abraham — résumé"
         className="flex-grow w-full bg-[#525659]"
       />
     </div>

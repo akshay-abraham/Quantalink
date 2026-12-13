@@ -5,6 +5,7 @@
  *              loading global stylesheets and fonts, and setting up metadata for SEO.
  */
 import React from 'react';
+import portfolio from '@/tahoe/data/portfolio.json';
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import AnimatedBackground from '@/components/animated-background';
@@ -31,8 +32,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Akshay Abraham | Student & Builder',
-  description:
-    'Akshay Abraham (Akshay K Rooben Abraham) is a student and builder in Kottayam creating Lyra, MNEMO, and Mitra. Explore his work.',
+  description: portfolio.site.description,
   authors: [{ name: 'Akshay Abraham', url: siteUrl }],
   creator: 'Akshay Abraham',
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   ],
   ...pageSocialMetadata(
     'Akshay Abraham | Student & Builder',
-    'Explore the projects, skills, and journey of Akshay Abraham, a student and builder from Kottayam.',
+    portfolio.site.description,
     '/'
   ),
   robots: {

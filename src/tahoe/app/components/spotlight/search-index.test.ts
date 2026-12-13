@@ -32,4 +32,21 @@ describe("spotlight search", () => {
       payload: "projects/rocket",
     });
   });
+
+  it("does not repeat a project that also appears in experience", () => {
+    const content = createContent();
+    content.experiences[0].projects = [
+      {
+        ...content.projects[0],
+        description: "The same project in an experience entry.",
+      },
+    ];
+    const results = searchIndex(buildSearchIndex(content), "rocket");
+    expect(results).toHaveLength(1);
+    expect(results[0].target).toEqual({
+      type: "app",
+      app: "finder",
+      payload: "projects/rocket",
+    });
+  });
 });

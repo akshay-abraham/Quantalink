@@ -26,7 +26,7 @@ export interface ThemedIcon {
   light: StaticImageData;
 }
 
-export type IconSource = StaticImageData | ThemedIcon;
+export type IconSource = StaticImageData | ThemedIcon | string;
 
 export const icons = {
   finder: { dark: Finder, light: FinderLight },
